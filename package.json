@@ -1,0 +1,13 @@
+{
+  "name": "query-pilot-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "npm --prefix apps/desktop run tauri dev",
+    "dev:web": "npm --prefix apps/desktop run dev",
+    "build": "npm --prefix apps/desktop run tauri build",
+    "test:rust": "cargo test --workspace",
+    "test:web": "npm --prefix apps/desktop run test",
+    "lint:web": "npm --prefix apps/desktop run lint"
+  }
+}

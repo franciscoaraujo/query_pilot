@@ -1,0 +1,17 @@
+[package]
+name = "qp-database-drivers"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+qp-core = { path = "../core" }
+async-trait.workspace = true
+sqlx.workspace = true
+tiberius.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true
+uuid.workspace = true

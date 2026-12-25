@@ -1,0 +1,22 @@
+[package]
+name = "qp-query-executor"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+qp-core = { path = "../core" }
+qp-connection-manager = { path = "../connection-manager" }
+qp-database-drivers = { path = "../database-drivers" }
+qp-local-storage = { path = "../local-storage" }
+qp-result-processor = { path = "../result-processor" }
+qp-security-engine = { path = "../security-engine" }
+chrono.workspace = true
+futures-util = "0.3"
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+qp-metadata-engine = { path = "../metadata-engine" }

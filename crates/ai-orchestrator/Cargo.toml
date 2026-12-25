@@ -1,0 +1,19 @@
+[package]
+name = "qp-ai-orchestrator"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+qp-core = { path = "../core" }
+qp-local-storage = { path = "../local-storage" }
+qp-security-engine = { path = "../security-engine" }
+qp-metadata-engine = { path = "../metadata-engine" }
+qp-query-model = { path = "../query-model" }
+qp-sql-generator = { path = "../sql-generator" }
+chrono.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true

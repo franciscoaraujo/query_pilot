@@ -1,0 +1,19 @@
+[package]
+name = "qp-metadata-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+qp-core = { path = "../core" }
+qp-database-drivers = { path = "../database-drivers" }
+qp-connection-manager = { path = "../connection-manager" }
+sqlx.workspace = true
+tiberius.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true
+qp-local-storage = { path = "../local-storage" }
+qp-security-engine = { path = "../security-engine" }

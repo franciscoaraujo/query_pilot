@@ -1,0 +1,32 @@
+[package]
+name = "query-pilot-desktop"
+version.workspace = true
+edition.workspace = true
+description = "Query Pilot Desktop Application"
+
+[lib]
+name = "query_pilot_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+qp-core = { path = "../../../crates/core" }
+qp-local-storage = { path = "../../../crates/local-storage" }
+qp-security-engine = { path = "../../../crates/security-engine" }
+qp-database-drivers = { path = "../../../crates/database-drivers" }
+qp-connection-manager = { path = "../../../crates/connection-manager" }
+qp-metadata-engine = { path = "../../../crates/metadata-engine" }
+qp-query-model = { path = "../../../crates/query-model" }
+qp-sql-generator = { path = "../../../crates/sql-generator" }
+qp-sql-parser = { path = "../../../crates/sql-parser" }
+qp-result-processor = { path = "../../../crates/result-processor" }
+qp-query-executor = { path = "../../../crates/query-executor" }
+qp-ai-orchestrator = { path = "../../../crates/ai-orchestrator" }
+tauri.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+uuid.workspace = true
