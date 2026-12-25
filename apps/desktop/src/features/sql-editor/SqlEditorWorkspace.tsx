@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Editor, { type OnMount } from "@monaco-editor/react";
 import {
   AlertTriangle,
   ArrowLeftRight,
   CheckCircle2,
+  Clock,
   Layers,
   Loader2,
   Play,
@@ -44,6 +45,20 @@ export function SqlEditorWorkspace() {
     (c) => c.id === selectedConnectionId,
   );
   const completionDisposableRef = useRef<{ dispose: () => void } | null>(null);
+  const [elapsedMs, setElapsedMs] = useState(0);
+
+  useEffect(() => {
+    if (!activeTab.executing || !activeTab.startedAt) {
+      setElapsedMs(0);
+      return;
+    }
+    const start = activeTab.startedAt;
+    setElapsedMs(Date.now() - start);
+    const timer = window.setInterval(() => {
+      setElapsedMs(Date.now() - start);
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [activeTab.executing, activeTab.startedAt]);
 
   useEffect(() => {
     return () => {
@@ -232,9 +247,18 @@ export function SqlEditorWorkspace() {
         {/* Clear Target Connection Banner */}
         <div className="flex items-center gap-2">
           {activeTab.executing && (
-            <span className="inline-flex items-center gap-1 text-accent">
+            <span className="inline-flex items-center gap-1.5 rounded bg-accent/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-accent">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              Running...
+              Running · {(elapsedMs / 1000).toFixed(1)}s
+            </span>
+          )}
+          {!activeTab.executing && activeTab.summary && (
+            <span
+              className="inline-flex items-center gap-1 rounded bg-bg-elevated px-2 py-0.5 font-mono text-[11px] text-text-secondary border border-border-subtle"
+              title="Last execution time"
+            >
+              <Clock className="h-3 w-3 text-success" />
+              {activeTab.summary.durationMs} ms
             </span>
           )}
           {selectedConnection?.isConnected ? (

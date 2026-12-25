@@ -16,6 +16,7 @@ export type WorkspaceView =
   | "builder"
   | "editor"
   | "history"
+  | "performance"
   | "ai";
 
 interface AppStoreState {

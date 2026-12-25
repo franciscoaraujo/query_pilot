@@ -1,5 +1,6 @@
 import { useRef, type MouseEvent } from "react";
 import {
+  Activity,
   AlertCircle,
   Code2,
   Database,
@@ -20,6 +21,7 @@ import { AiAssistantPanel } from "@/features/ai-assistant/AiAssistantPanel";
 import { DatabaseExplorerSidebar } from "@/features/database-explorer/DatabaseExplorerSidebar";
 import { TableInspector } from "@/features/database-explorer/TableInspector";
 import { VisualQueryBuilder } from "@/features/query-builder/VisualQueryBuilder";
+import { PerformanceDashboard } from "@/features/performance-dashboard/PerformanceDashboard";
 import { QueryHistoryPanel } from "@/features/query-history/QueryHistoryPanel";
 import { SchemaCanvas } from "@/features/schema-canvas/SchemaCanvas";
 import { SqlEditorWorkspace } from "@/features/sql-editor/SqlEditorWorkspace";
@@ -239,6 +241,18 @@ export function AppShell() {
               History
             </button>
             <button
+              onClick={() => setWorkspaceView("performance")}
+              className={clsx(
+                "flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors cursor-pointer",
+                workspaceView === "performance"
+                  ? "border-accent text-text-primary"
+                  : "border-transparent text-text-muted hover:text-text-secondary",
+              )}
+            >
+              <Activity className="h-3.5 w-3.5" />
+              Performance
+            </button>
+            <button
               onClick={() => setWorkspaceView("ai")}
               className={clsx(
                 "flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors cursor-pointer",
@@ -281,6 +295,10 @@ export function AppShell() {
           ) : workspaceView === "history" ? (
             <div className="flex-1 min-h-0">
               <QueryHistoryPanel />
+            </div>
+          ) : workspaceView === "performance" ? (
+            <div className="flex-1 min-h-0">
+              <PerformanceDashboard />
             </div>
           ) : workspaceView === "ai" ? (
             <div className="flex-1 min-h-0">

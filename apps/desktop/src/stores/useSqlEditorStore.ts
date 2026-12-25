@@ -17,6 +17,7 @@ export interface SqlTab {
   syncStatus: "none" | "full" | "partial";
   syncWarnings: string[];
   executing: boolean;
+  startedAt: number | null;
   activeExecutionId: string | null;
   summary: QueryExecutionSummary | null;
   currentPage: ResultPage | null;
@@ -31,6 +32,7 @@ function makeTab(index: number, title?: string, sql = "SELECT 1 AS ok;"): SqlTab
     syncStatus: "none",
     syncWarnings: [],
     executing: false,
+    startedAt: null,
     activeExecutionId: null,
     summary: null,
     currentPage: null,
@@ -204,6 +206,7 @@ export const useSqlEditorStore = create<SqlEditorState>((set, get) => ({
           ? {
               ...t,
               executing: true,
+              startedAt: Date.now(),
               activeExecutionId: executionId,
               error: null,
             }
@@ -229,6 +232,7 @@ export const useSqlEditorStore = create<SqlEditorState>((set, get) => ({
             ? {
                 ...t,
                 executing: false,
+                startedAt: null,
                 activeExecutionId: null,
                 summary,
                 currentPage: summary.firstPage,
@@ -244,6 +248,7 @@ export const useSqlEditorStore = create<SqlEditorState>((set, get) => ({
             ? {
                 ...t,
                 executing: false,
+                startedAt: null,
                 activeExecutionId: null,
                 error: err instanceof Error ? err.message : String(err),
               }
